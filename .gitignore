@@ -1,0 +1,17 @@
+node_modules/
+.output/
+.vercel/
+.nitro/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+artifacts/
+screenshots/
+attachments/
+public/__grok/
+.grok/
+.project_id
+.node_modules.lock
