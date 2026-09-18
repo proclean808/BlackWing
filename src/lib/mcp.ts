@@ -10,6 +10,6 @@ export const discoverMcpHttp = createServerFn({ method: "POST" })
     return { url };
   })
   .handler(async ({ data }): Promise<McpHttpDiscovery> => {
-    const { execMcpHttpDiscover } = await import("./mcp-exec");
+    const { execMcpHttpDiscover } = await import("./mcp-exec.server");
     return execMcpHttpDiscover(data.url);
   });

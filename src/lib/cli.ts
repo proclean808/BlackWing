@@ -9,7 +9,7 @@ export const runHermesAction = createServerFn({ method: "POST" })
     return { action };
   })
   .handler(async ({ data }): Promise<HermesDiscovery> => {
-    const { emptyDiscovery, execHermesAction } = await import("./cli-exec");
+    const { emptyDiscovery, execHermesAction } = await import("./cli-exec.server");
     if (!isHermesAction(data.action)) {
       return emptyDiscovery("BLOCKED — NOT AUTHORIZED", data.action);
     }
@@ -19,7 +19,7 @@ export const runHermesAction = createServerFn({ method: "POST" })
 export const discoverHermesRuntime = createServerFn({ method: "POST" })
   .validator(() => ({}))
   .handler(async (): Promise<{ version: HermesDiscovery; catalog: HermesDiscovery; list: HermesDiscovery }> => {
-    const { emptyDiscovery, execHermesAction } = await import("./cli-exec");
+    const { emptyDiscovery, execHermesAction } = await import("./cli-exec.server");
     const version = await execHermesAction("version");
     const catalog = version.discovered
       ? await execHermesAction("mcp.catalog")
