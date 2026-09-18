@@ -597,6 +597,36 @@ pre {
   color: var(--gold);
 }
 
+.cap-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+
+.cap-list li {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.cap-list code {
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+.discover-panel {
+  margin: 0 0 28px;
+}
+
+@media (max-width: 640px) {
+  .cap-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shimmer {
     animation: none;

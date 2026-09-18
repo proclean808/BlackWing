@@ -199,7 +199,11 @@ export function routeLattice(input: {
       policy: ["target is outside the allowlist"],
     };
   }
-  if (input.adapter === "cli" || input.adapter === "termux" || input.adapter === "phoneclaw") {
+  const discoverOnly = input.capability === "cli.discover" || input.capability === "mcp.discover";
+  if (
+    (input.adapter === "cli" || input.adapter === "termux" || input.adapter === "phoneclaw") &&
+    !discoverOnly
+  ) {
     policy.push("process execution requires explicit grant");
     return {
       band: "HIGH",
@@ -251,20 +255,21 @@ export function parseIntent(raw: string, cfg: AdapterConfig): ParsedIntent {
     };
   }
   if (/\b(cli|shell|terminal|bash|termux)\b/.test(q)) {
+    const discover = /\b(version|doctor|catalog|discover)\b/.test(q);
     return {
       adapter: "cli",
-      capability: "process.exec",
-      target: cfg.cliEndpoint || "cli://unconfigured",
-      mutation: true,
+      capability: discover ? "cli.discover" : "process.exec",
+      target: cfg.cliEndpoint.trim() || "local://hermes",
+      mutation: !discover,
       text,
     };
   }
   if (/\b(hermes|obsidian|mcp)\b/.test(q)) {
-    const mcp = cfg.mcpEndpoint || cfg.hermesEndpoint;
+    const http = [cfg.mcpEndpoint, cfg.hermesEndpoint].find((s) => /^https:\/\//i.test(s.trim()));
     return {
-      adapter: mcp ? "hermes" : "obsidian-mcp",
+      adapter: http ? "mcp" : "hermes",
       capability: "mcp.discover",
-      target: mcp || "mcp://unconfigured",
+      target: http?.trim() || "local://hermes",
       mutation: false,
       text,
     };
@@ -300,10 +305,10 @@ export function defaultAdapters(): AdapterHealth[] {
   return [
     { id: "vercel", label: "Vercel", role: "Web runtime", health: "UNKNOWN", lastProbeAt: null, lastProbe: "Not probed.", authorization: "READ" },
     { id: "github", label: "GitHub", role: "Canonical source", health: "UNKNOWN", lastProbeAt: null, lastProbe: "Not probed.", authorization: "READ" },
-    { id: "cli", label: "CLI", role: "Process adapter", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "No process endpoint.", authorization: "NONE" },
-    { id: "hermes", label: "Hermes", role: "Agent runtime", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "No Hermes endpoint.", authorization: "NONE" },
-    { id: "obsidian-mcp", label: "Obsidian MCP", role: "Vault adapter", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "No MCP endpoint.", authorization: "NONE" },
-    { id: "mcp", label: "MCP servers", role: "Capability transport", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "Discovery not run.", authorization: "NONE" },
+    { id: "cli", label: "CLI", role: "Process adapter", health: "UNKNOWN", lastProbeAt: null, lastProbe: "Not probed.", authorization: "NONE" },
+    { id: "hermes", label: "Hermes", role: "Agent runtime", health: "UNKNOWN", lastProbeAt: null, lastProbe: "Not probed.", authorization: "NONE" },
+    { id: "obsidian-mcp", label: "Obsidian MCP", role: "Vault adapter", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "No vault MCP server is configured on this runtime.", authorization: "NONE" },
+    { id: "mcp", label: "MCP servers", role: "Capability transport", health: "UNKNOWN", lastProbeAt: null, lastProbe: "Discovery not run.", authorization: "NONE" },
     { id: "termux", label: "Android / Termux", role: "Local runtime", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "This browser is not Termux.", authorization: "NONE" },
     { id: "phoneclaw", label: "PhoneCLAW", role: "Donor runtime", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "Not connected.", authorization: "NONE" },
     { id: "browser", label: "Browser", role: "Shared session", health: "NOT_CONFIGURED", lastProbeAt: null, lastProbe: "Browser Bridge not configured.", authorization: "NONE" },

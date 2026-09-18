@@ -74,6 +74,9 @@ BlackWing should integrate real capabilities behind adapters rather than fake UI
 - Hermes Agent
 - MCP discovery and invocation
 - CLI/process execution
+
+Hermes CLI on a runtime is discovered with allowlisted argv (`hermes --version`, `hermes doctor`, `hermes mcp catalog`, `hermes mcp list`). An optional HTTPS MCP endpoint is discovered with `initialize` + `tools/list`. Catalog availability is not installation. MCP connectivity is not authorization. Freeform shell is HIGH and refused.
+
 - local HTTP/WebSocket services where required
 - GitHub as canonical source control
 - Vercel Preview/Production as the web deployment path
