@@ -125,79 +125,22 @@ BlackWing is the implementation repository for this voice-first MCP/CLI control 
 
 ## Current snapshot
 
-This commit lands the **gateway**, not a simulated control plane.
+The homepage is the **conversation control surface**, not the Hermes × Obsidian tutorial.
+
+Hermes / Obsidian install copy lives at **Settings → Adapters → Documentation**.
 
 | Claim | State |
 |---|---|
-| Official Hermes one-liner | Documented. Receipt of `hermes --version` on the **operator machine** is `DISCOVERED`, not installed-by-this-site. |
-| Grok via `xai-oauth` | Documented. `hermes auth add xai-oauth` (SuperGrok / X Premium+). `XAI_API_KEY` is the fallback provider `xai`. |
-| Obsidian MCP attach | Documented. Pin `cyanheads/obsidian-mcp-server@3.5.2` in `~/.hermes/config.yaml`. The key lives in `~/.hermes/.env`. |
-| Vault rehearsal in this web app | Labeled rehearsal. Path-scoped tool surface so Daily/ writes 403. **Not your vault.** |
-| NOW / TEAM / OPERATIONS / APPROVALS / EVIDENCE | Specified by the contract above. **Not instrumented in this commit.** Do not treat rendered copy as runtime health. |
-| Termux / local CLI adapters | Named substrate. This browser is not Termux and not Hermes. |
+| Conversation / voice proposal | Shipped. Voice/text cannot authorize or execute by themselves. |
+| Logic Lattice | Shipped for this slice. LOW read probes auto-execute after discovery. HIGH process/CLI stays approval-gated. Unknown/unconfigured is PROHIBITED. |
+| Vercel HTTP verify | Real GET of the allowlisted deployment URL. Independent second GET required for VERIFIED. |
+| GitHub inspect | Real GET of `api.github.com/repos/proclean808/BlackWing`. Private repo without a token is UNREACHABLE, not faked. |
+| CLI / Hermes / MCP / Termux / PhoneCLAW | Shown as NOT_CONFIGURED until an endpoint is set and probed. Missing CLI: `BLOCKED — CLI ADAPTER UNAVAILABLE`. |
+| ThreadLocker | `BLOCKED — ENDPOINT NOT CONFIGURED`. Canonical memory is not claimed absent. |
+| NOW / TEAM / OPERATIONS / APPROVALS / EVIDENCE / THREADS / ADAPTERS | Instrumented from actual probe/receipt state. No decorative green lights. |
+| Production promotion | **Not done.** Land this on a Preview branch. Remaining gates: CLI smoke, MCP discovery, ThreadLocker, BetaDroid commit. |
 
 Related recovered names (do not invent a fourth): Orbital Baseline → Logic Lattice → Launch Lane.
-
-### Hermes install (operator machine)
-
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-```
-
-Windows PowerShell:
-
-```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
-```
-
-Then:
-
-```bash
-hermes --version
-hermes doctor
-hermes auth add xai-oauth
-```
-
-The npm package `hermes-agent` is **not** this product.
-
-### Obsidian MCP (operator machine)
-
-Enable the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin in **your** vault. Put the key in `~/.hermes/.env` — never in this repo, never in a note:
-
-```bash
-# ~/.hermes/.env
-OBSIDIAN_API_KEY=paste-the-key-from-the-Local-REST-API-plugin
-```
-
-Pin this block in `~/.hermes/config.yaml`:
-
-```yaml
-mcp_servers:
-  obsidian:
-    command: "bunx"
-    args: ["obsidian-mcp-server@3.5.2"]
-    env:
-      MCP_TRANSPORT_TYPE: "stdio"
-      MCP_LOG_LEVEL: "info"
-      OBSIDIAN_API_KEY: "${OBSIDIAN_API_KEY}"
-      OBSIDIAN_WRITE_PATHS: "Projects/,Inbox/"
-      OBSIDIAN_ENABLE_COMMANDS: "false"
-    timeout: 30
-    supports_parallel_tool_calls: false
-    tools:
-      include:
-        - obsidian_get_note
-        - obsidian_list_notes
-        - obsidian_search_notes
-        - obsidian_write_note
-        - obsidian_append_to_note
-        - obsidian_patch_note
-        - obsidian_replace_in_note
-        - obsidian_manage_frontmatter
-        - obsidian_manage_tags
-```
-
-Then `hermes chat`. Hermes namespaces tools as `mcp_obsidian_*`. Command execution stays off. Writes stay path-scoped.
 
 ### This web app
 
@@ -208,6 +151,6 @@ npm install
 npm run build
 ```
 
-Vercel: production build uses the Nitro `vercel` preset (`npm run build`). GitHub remains canonical; Preview → runtime verification → Production.
+GitHub is canonical. Preview must be runtime-tested before Production.
 
 Do not commit `OBSIDIAN_API_KEY`, `XAI_API_KEY`, or `~/.hermes/.env`.

@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Hermes × Obsidian";
+const APP_NAME = "BlackWing";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Install Hermes, hang Grok with xai-oauth, attach your Obsidian vault through MCP. This page is the hookup — it does not hold your key.",
+          "BlackWing is the voice-first MCP + CLI operational control surface for Orbital. Models propose. Lattice authorizes. Evidence proves.",
       },
       { name: "theme-color", content: "#08070b" },
     ],
