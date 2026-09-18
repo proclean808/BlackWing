@@ -121,93 +121,17 @@ A release is accepted only when:
 
 BlackWing is the implementation repository for this voice-first MCP/CLI control dashboard. Architecture and code committed here must converge on the executable product contract above. Prototype artifacts are admissible only when clearly labeled and isolated from the production runtime.
 
----
 
-## Current snapshot
+## ThreadLocker intelligence plane
 
-This commit lands the **gateway**, not a simulated control plane.
+BlackWing resolves durable user-owned context before consequential claims or operations.
 
-| Claim | State |
-|---|---|
-| Official Hermes one-liner | Documented. Receipt of `hermes --version` on the **operator machine** is `DISCOVERED`, not installed-by-this-site. |
-| Grok via `xai-oauth` | Documented. `hermes auth add xai-oauth` (SuperGrok / X Premium+). `XAI_API_KEY` is the fallback provider `xai`. |
-| Obsidian MCP attach | Documented. Pin `cyanheads/obsidian-mcp-server@3.5.2` in `~/.hermes/config.yaml`. The key lives in `~/.hermes/.env`. |
-| Vault rehearsal in this web app | Labeled rehearsal. Path-scoped tool surface so Daily/ writes 403. **Not your vault.** |
-| NOW / TEAM / OPERATIONS / APPROVALS / EVIDENCE | Specified by the contract above. **Not instrumented in this commit.** Do not treat rendered copy as runtime health. |
-| Termux / local CLI adapters | Named substrate. This browser is not Termux and not Hermes. |
+`SerpenTine → ThreadSnake → AutoThread → ThreadSpool → ThreadSpindle → ThreadLocks → ThreadGraph → ThreadWeaver → Tapestry → ThreadLocker`
 
-Related recovered names (do not invent a fourth): Orbital Baseline → Logic Lattice → Launch Lane.
+Threadology analyzes the graph; ThreadMaps visualizes it; MemThreads supplies authorized durable recall; OneThread reconstructs coherent Work Threads. ThreadMaster coordinates the pipeline and ThreadSlacker parks cold material. ThreadCLAW is tracked as donor/runtime material, never as canonical authority.
 
-### Hermes install (operator machine)
+Raw source remains provenance-addressable. Derived context never replaces source evidence. Provider sessions are inputs, not canonical memory.
 
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-```
+## Optional donor adapters
 
-Windows PowerShell:
-
-```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
-```
-
-Then:
-
-```bash
-hermes --version
-hermes doctor
-hermes auth add xai-oauth
-```
-
-The npm package `hermes-agent` is **not** this product.
-
-### Obsidian MCP (operator machine)
-
-Enable the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) plugin in **your** vault. Put the key in `~/.hermes/.env` — never in this repo, never in a note:
-
-```bash
-# ~/.hermes/.env
-OBSIDIAN_API_KEY=paste-the-key-from-the-Local-REST-API-plugin
-```
-
-Pin this block in `~/.hermes/config.yaml`:
-
-```yaml
-mcp_servers:
-  obsidian:
-    command: "bunx"
-    args: ["obsidian-mcp-server@3.5.2"]
-    env:
-      MCP_TRANSPORT_TYPE: "stdio"
-      MCP_LOG_LEVEL: "info"
-      OBSIDIAN_API_KEY: "${OBSIDIAN_API_KEY}"
-      OBSIDIAN_WRITE_PATHS: "Projects/,Inbox/"
-      OBSIDIAN_ENABLE_COMMANDS: "false"
-    timeout: 30
-    supports_parallel_tool_calls: false
-    tools:
-      include:
-        - obsidian_get_note
-        - obsidian_list_notes
-        - obsidian_search_notes
-        - obsidian_write_note
-        - obsidian_append_to_note
-        - obsidian_patch_note
-        - obsidian_replace_in_note
-        - obsidian_manage_frontmatter
-        - obsidian_manage_tags
-```
-
-Then `hermes chat`. Hermes namespaces tools as `mcp_obsidian_*`. Command execution stays off. Writes stay path-scoped.
-
-### This web app
-
-TanStack Start + Vite. Auth off. Database unused. No secrets in tree.
-
-```bash
-npm install
-npm run build
-```
-
-Vercel: production build uses the Nitro `vercel` preset (`npm run build`). GitHub remains canonical; Preview → runtime verification → Production.
-
-Do not commit `OBSIDIAN_API_KEY`, `XAI_API_KEY`, or `~/.hermes/.env`.
+Hermes and Obsidian are optional adapters beneath BlackWing. Their previous hookup/rehearsal material may be retained for reference, but it does not define the product surface or runtime state.

@@ -1,9 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
-import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Hermes × Obsidian";
+const APP_NAME = "BlackWing";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +12,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Install Hermes, hang Grok with xai-oauth, attach your Obsidian vault through MCP. This page is the hookup — it does not hold your key.",
+          "BlackWing is the voice-first MCP + CLI control surface for governed Orbital operations: discover, authorize, execute, verify, and receipt real work.",
       },
       { name: "theme-color", content: "#08070b" },
     ],
@@ -33,14 +31,9 @@ export const Route = createRootRoute({
   }),
   component: () => (
     <html lang="en" className="antialiased" suppressHydrationWarning>
-      <head>
-        <HeadContent />
-      </head>
+      <head><HeadContent /></head>
       <body className="bg-canvas text-ink">
-        <PreviewHostBridge />
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
+        <Outlet />
         <Scripts />
       </body>
     </html>
