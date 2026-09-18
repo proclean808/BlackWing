@@ -27,20 +27,14 @@ import { Architecture } from "@/components/architecture";
 import { CodeBlock } from "@/components/code-block";
 import { HermesMcpSection } from "@/components/hermes-mcp";
 import { ListenButton } from "@/components/listen-button";
-import { Playground } from "@/components/playground";
 import { Sigil } from "@/components/sigil";
-import { VaultProvider } from "@/components/vault-provider";
 import { Verification } from "@/components/verification";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  return (
-    <VaultProvider>
-      <SpecShell />
-    </VaultProvider>
-  );
+  return <SpecShell />;
 }
 
 function SpecShell() {
@@ -375,9 +369,6 @@ function SpecShell() {
               </table>
             </section>
 
-            <div className={cn(hide("sandbox") && "hidden")}>
-              <Playground />
-            </div>
 
             <section
               id="flow"
